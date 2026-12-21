@@ -37,6 +37,11 @@
 - 📈 **Usage breakdown** — `GET /usage/breakdown` shows per-endpoint, per-model and per-day totals for your key/user
 - 🚀 **Deploy** — free-tier guide in [DEPLOY.md](DEPLOY.md): Render free web service + free Neon Postgres; `render.yaml` Blueprint included
 
+### Knowledge field packs — the shared brain
+- 🧠 **Field packs** — the CreoX engine answers from structured knowledge packs: cyber-security, Indian laws (IT Act/BNS/DPDP), programming (Python/Java/C/C++/JS), AI/ML, study, video creation, motivation, science, history, festival/culture, and a project registry of Akash's own projects
+- 🔎 **Search API** — `GET /knowledge/search?q=...&field=...` and `GET /knowledge/categories` with any valid API key; chat uses the same retrieval on a confident match
+- 🌱 **Honest scope** — a growing knowledge base seeded per field, not literally all world knowledge; outside the packs the engine says it does not know. Adding a field is 3 steps: [docs/knowledge-packs.md](docs/knowledge-packs.md)
+
 ## Quick start
 
 ```bash

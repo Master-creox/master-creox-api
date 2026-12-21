@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import re
 
+from app.services.knowledge_base import best_answer
 from app.services.knowledge_ccpp import _CCPP_TOPICS
 from app.services.model_adapter import ChatResult
 
@@ -23,9 +24,10 @@ _GREETING_PHRASES = {"good morning", "good afternoon", "good evening"}
 
 _GREETING_REPLY = (
     "Hello! I am CreoX, the built-in assistant of the Master CreoX API. "
-    "Ask me a cybersecurity-awareness question — for example about phishing, "
-    "ransomware, OTP fraud, UPI scams, or public WiFi safety — or a C/C++ "
-    "question, for example about pointers, classes, or inheritance."
+    "Ask me about cybersecurity and scams, Indian cyber laws, programming "
+    "(Python, Java, C/C++, JavaScript), AI/ML, study, animated video "
+    "creation, motivation, science, history, festivals, or Akash's own "
+    "projects like SentinelAI."
 )
 
 _CAPABILITIES_REPLY = (
@@ -35,16 +37,21 @@ _CAPABILITIES_REPLY = (
     "fake customer-care numbers, and WhatsApp phishing links. I can also answer "
     "C/C++ questions — pointers, arrays, strings, structures, memory, classes, "
     "inheritance, polymorphism, templates and STL — each with its cheat-sheet "
-    "source. I can also point you to this platform's own tools: "
+    "source. My field-pack knowledge base also covers Indian cyber laws "
+    "(IT Act, BNS, DPDP), Python/Java/JavaScript, AI/ML, study methods, "
+    "animated video creation, motivation, science, history, festivals, and "
+    "Akash's projects — search it directly at GET /knowledge/search. "
+    "I can also point you to this platform's own tools: "
     "POST /tools/password-check for password strength and "
     "POST /tools/phishing-check for suspicious URLs."
 )
 
 _FALLBACK_REPLY = (
-    "I don't have a reliable answer for that one. I answer "
-    "cybersecurity-awareness questions — try asking about phishing, ransomware, "
-    "OTP fraud, UPI scams, or password safety — and C/C++ questions like "
-    "pointers, classes, or inheritance. You can also use this platform's "
+    "I don't have a reliable answer for that one. My knowledge base covers "
+    "cybersecurity and scams, Indian cyber laws, programming, AI/ML, study, "
+    "animated video creation, motivation, science, history, festivals, and "
+    "Akash's projects — try one of those, or search GET /knowledge/search. "
+    "You can also use this platform's "
     "own tools: POST /tools/password-check for password strength and "
     "POST /tools/phishing-check for suspicious URLs."
 )
@@ -248,6 +255,12 @@ class CreoXEngine:
                     best_topic, best_score = topic, score
             if best_topic is not None:
                 return topics[best_topic][1]
+        # Field-pack knowledge base (laws, programming, AI, study, video,
+        # motivation, science, history, festival, projects) — only on a
+        # confident match, so the honest fallback still holds outside it.
+        answer = best_answer(text)
+        if answer:
+            return answer
         return _FALLBACK_REPLY
 
     def complete(self, messages: list, model: str) -> ChatResult:
